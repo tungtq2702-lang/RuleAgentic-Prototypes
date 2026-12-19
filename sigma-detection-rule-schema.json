@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/SigmaHQ/sigma-specification/blob/main/json-schema/sigma-detection-rule-schema.json",
+  "title": "Sigma detection rule",
+  "type": "object",
+  "required": ["title", "logsource", "detection"],
+  "properties": {
+    "title": {"type": "string", "maxLength": 256},
+    "id": {"type": "string", "format": "uuid"},
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": {"type": "string", "format": "uuid"},
+          "type": {
+            "enum": ["derived", "obsolete", "merged", "renamed", "similar"]
+          }
+        }
+      }
+    },
+    "name": {"type": "string", "maxLength": 256},
+    "taxonomy": {"type": "string", "maxLength": 256},
+    "status": {
+      "enum": ["stable", "test", "experimental", "deprecated", "unsupported"]
+    },
+    "description": {"type": "string", "maxLength": 65535},
+    "license": {"type": "string"},
+    "author": {"type": "string"},
+    "references": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "modified": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "logsource": {
+      "type": "object",
+      "properties": {
+        "category": {"type": "string"},
+        "product": {"type": "string"},
+        "service": {"type": "string"},
+        "definition": {"type": "string"}
+      }
+    },
+    "detection": {
+      "type": "object",
+      "required": ["condition"],
+      "properties": {
+        "condition": {
+          "oneOf": [
+            {"type": "string"},
+            {"type": "array", "items": {"type": "string"}, "minItems": 1}
+          ]
+        }
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {"type": "object"},
+          {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {"type": "string"},
+                {"type": "integer"},
+                {"type": "object"}
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "fields": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "falsepositives": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 2}
+    },
+    "level": {"enum": ["informational", "low", "medium", "high", "critical"]},
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[a-z0-9_-]+\\.[a-z0-9._-]+$"}
+    },
+    "scope": {"type": "array", "items": {"type": "string", "minLength": 2}}
+  }
+}
