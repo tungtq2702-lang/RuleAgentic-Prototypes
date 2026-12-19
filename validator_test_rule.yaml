@@ -1,0 +1,27 @@
+title:
+  nested_title_error:
+    - item1
+    - item2
+id: completely-invalid-uuid-string-123
+status: fake_status_value
+level: ultra_mega_critical
+author: [ "author_item_1", "author_item_2" ]
+description: 987654321
+date: '2026-13-45'
+modified: 'not-a-valid-date-format'
+logsource: "this should be a dictionary containing category or product"
+detection:
+    selection:
+        Image|invalid_mod_one|invalid_mod_two: 123456
+    filter:
+        CommandLine|unknown_modifier_three:
+            nested_dict_chaos: true
+    condition: (selection and non_existent_token_reference) or (syntax_error_operator_broken)
+fields:
+  - 11111
+  - true
+falsepositives:
+  nested_fp_key: "should be a list of strings"
+tags:
+  - { invalid_tag_dictionary: true }
+references: true
