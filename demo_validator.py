@@ -36,7 +36,7 @@ class _ExtractionError(ValueError):
     pass
 
 
-_SCHEMA_PATH = Path(__file__).parent / "schemas" / "sigma-detection-rule-schema.json"
+_SCHEMA_PATH = Path(__file__).parent / "sigma-detection-rule-schema.json"
 _SIGMA_SCHEMA = json.loads(_SCHEMA_PATH.read_text(encoding="utf-8"))
 _SIGMA_SCHEMA_VALIDATOR = Draft202012Validator(
     _SIGMA_SCHEMA,
