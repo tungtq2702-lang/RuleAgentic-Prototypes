@@ -20,7 +20,7 @@ DEFAULT_GITLAB_URL = "https://gitcs.cmccybersecurity.com"
 DEFAULT_PROJECT_PATH = "phong-phat-trien-giai-phap-anm/ai-security/detection-rules"
 DEFAULT_CVE_ID = "CVE-2023-22528"
 DEFAULT_SOURCE_BRANCH = "main"
-DEFAULT_RULE_FILE = Path(__file__).with_name("mr_test_rule.yaml")
+DEFAULT_RULE_FILE = Path(__file__).with_name("merge_request_test_rule.yaml")
 REQUEST_TIMEOUT_SECONDS = 30
 CVE_ID_PATTERN = re.compile(r"CVE-[0-9]{4}-[0-9]{4,}")
 
